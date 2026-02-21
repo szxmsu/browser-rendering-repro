@@ -1,47 +1,37 @@
-# OpenNext Starter
+# Steps to Reproduce
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 1. Install dependencies
 
-## Getting Started
+Open your terminal and run:
 
-Read the documentation at https://opennext.js.org/cloudflare.
-
-## Develop
-
-Run the Next.js development server:
-
-```bash
-npm run dev
-# or similar package manager command
+``` shell
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2. Start the preview server
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Launch the preview server using the following command:
 
-## Preview
-
-Preview the application locally on the Cloudflare runtime:
-
-```bash
+``` shell
 npm run preview
-# or similar package manager command
 ```
 
-## Deploy
+The server should now be running at `http://localhost:8787`.
 
-Deploy the application to Cloudflare:
+## 3. Trigger the bug
 
-```bash
-npm run deploy
-# or similar package manager command
+Execute this `curl` command in a new terminal window to hit the trigger endpoint:
+
+``` shell
+curl -i -X POST http://localhost:8787/render
 ```
 
-## Learn More
+# Expected Behavior
 
-To learn more about Next.js, take a look at the following resources:
+The server should return a **200 OK** response.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Observed Behavior
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The server returns a **500 Internal Server Error**.
+
+
