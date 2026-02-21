@@ -19,6 +19,10 @@
 		"binding": "ASSETS",
 		"directory": ".open-next/assets"
 	},
+	"browser": {
+		"remote": true,
+		"binding": "BROWSER"
+	},
 	"images": {
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image
